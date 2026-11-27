@@ -160,7 +160,8 @@ export class Inputs extends EventEmitter<InputsEventMap> {
         if (ok) {
           this.deviceMap.set(msg.info.path, msg.info);
           this.held.set(msg.info.path, new Set());
-          this.later(() => this.emit("device-added", msg.info));
+          // Devices present at open time are listed by devices(); the event is for hotplug.
+          if (this.started) this.emit("device-added", msg.info);
         }
         break;
       }
