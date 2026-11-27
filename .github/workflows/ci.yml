@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      # Decoder, classification and ioctl encoding; no input devices needed.
+      - run: npm test
+      # Opens the reader worker against the runner's (inaccessible or absent)
+      # devices: must start, report, and stop cleanly.
+      - run: node dist/tools/monitor.js --list
+      - run: node dist/tools/monitor.js --duration 1
+      - run: npm pack --dry-run

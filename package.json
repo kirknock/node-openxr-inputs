@@ -1,0 +1,80 @@
+{
+  "name": "@kirknock/node-openxr-inputs",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Windowless keyboard and mouse input for Node.js OpenXR apps: per-key press/release with keycodes and scancodes, mouse buttons, relative motion and scrolling from every attached device, read from Linux evdev via koffi (works the same under X11 and Wayland).",
+  "license": "MIT",
+  "author": "kirknock",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kirknock/node-openxr-inputs.git"
+  },
+  "homepage": "https://github.com/kirknock/node-openxr-inputs#readme",
+  "bugs": {
+    "url": "https://github.com/kirknock/node-openxr-inputs/issues"
+  },
+  "keywords": [
+    "openxr",
+    "xr",
+    "vr",
+    "passthrough",
+    "keyboard",
+    "mouse",
+    "evdev",
+    "input",
+    "linux",
+    "wayland",
+    "x11",
+    "koffi",
+    "node"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*.js": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "openxr-inputs-monitor": "dist/tools/monitor.js"
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "os": [
+    "linux"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint src tests",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "monitor": "tsx src/tools/monitor.ts",
+    "gen:codes": "node scripts/gen-codes.mjs",
+    "push": "npm run build && npx --yes yalc@1.0.0-pre.53 publish --push",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "koffi": "2.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "eslint": "10.13.0",
+    "koffi": "2.16.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "8.70.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

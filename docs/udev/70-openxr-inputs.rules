@@ -1,0 +1,24 @@
+# node-openxr-inputs: let the user at the active local seat read keyboards and
+# mice directly (evdev), so a windowless Node.js OpenXR app gets their input.
+#
+# TAG+="uaccess" makes systemd-logind put an ACL on the node for the user of
+# the active local session (and remove it when they log out or switch
+# users). It is applied again on every hotplug, including Bluetooth
+# reconnects. It does not apply to SSH sessions.
+#
+# Install:
+#   sudo install -m 0644 70-openxr-inputs.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+#   sudo udevadm trigger --subsystem-match=input --action=change
+#
+# The file name must sort before 73-seat-late.rules, which turns the
+# uaccess tag into an ACL.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+
+# Alternative for a dedicated (service) account instead of the seat user:
+# comment out the lines above and use a group:
+#   sudo groupadd --system openxr-input
+#   sudo usermod -aG openxr-input <user>
+# SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", GROUP="openxr-input", MODE="0660"
+# SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", GROUP="openxr-input", MODE="0660"
