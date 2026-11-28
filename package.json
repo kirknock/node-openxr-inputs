@@ -30,10 +30,12 @@
   ],
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./*.js": {
+      "source": "./src/*.ts",
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
     },
@@ -60,7 +62,6 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "monitor": "tsx src/tools/monitor.ts",
     "gen:codes": "node scripts/gen-codes.mjs",
-    "push": "npm run build && npx --yes yalc@1.0.0-pre.53 publish --push",
     "prepack": "npm run build"
   },
   "peerDependencies": {
