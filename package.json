@@ -1,6 +1,6 @@
 {
   "name": "@kirknock/node-openxr-inputs",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "type": "module",
   "description": "Windowless keyboard and mouse input for Node.js OpenXR apps: per-key press/release with keycodes and scancodes, mouse buttons, relative motion and scrolling from every attached device, read from Linux evdev via koffi (works the same under X11 and Wayland).",
   "license": "MIT",
