@@ -1,7 +1,7 @@
 # @kirknock/node-openxr-inputs
 
 [![CI](https://github.com/kirknock/node-openxr-inputs/actions/workflows/ci.yml/badge.svg)](https://github.com/kirknock/node-openxr-inputs/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@kirknock/node-openxr-inputs)](https://www.npmjs.com/package/@kirknock/node-openxr-inputs)
+[![npm](https://img.shields.io/npm/v/@kirknock/node-openxr-inputs)](https://www.npmjs.com/package/@kirknock/node-openxr-inputs) 
 
 Keyboard and mouse input for Node.js OpenXR apps that have **no window**. It
 targets apps like the passthrough apps on Monado or WiVRn, started from a
